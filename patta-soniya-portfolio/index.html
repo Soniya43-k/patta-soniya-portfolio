@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Patta Soniya — Portfolio</title>
+  <meta name="description" content="Portfolio of Patta Soniya — Data Science | ML · Web · Projects · Resume" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7fbff; --card:#ffffff; --muted:#6b7280; --text:#0f1724;
+      --accent:#0f4bd6; --accent-2:#f59e0b; --glass:rgba(15,23,36,0.03);
+      --radius:14px; --container:1100px;
+    }
+    [data-theme="dark"]{
+      --bg:#071026; --card:linear-gradient(180deg,#0b1220,#071126); --muted:#9aa4b2; --text:#e6eef6;
+      --accent:#0ea5a4; --accent-2:#f59e0b; --glass:rgba(255,255,255,0.03);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; color:var(--text); background:var(--bg);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--container);margin:28px auto;padding:28px}
+
+    /* NAV */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:transparent;padding:10px 0;z-index:40}
+    .logo{font-family:Poppins,Inter;font-weight:700;color:var(--text)}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    nav a:hover{color:var(--text)}
+
+    /* THEME TOGGLE */
+    .theme-toggle{display:inline-flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:var(--glass);border:1px solid rgba(0,0,0,0.04);cursor:pointer}
+    .theme-toggle .dot{width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 4px 10px rgba(15,75,214,0.12)}
+    [data-theme="dark"] .theme-toggle{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06)}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:30px;align-items:start;padding:36px 0}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(2,6,23,0.06);padding:22px}
+    [data-theme="dark"] .card{box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .hero-left h1{margin:0;font-size:34px;letter-spacing:-0.4px}
+    .subtitle{color:var(--muted);margin-top:8px}
+    .lead{margin-top:14px;color:var(--muted);line-height:1.6}
+
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#3b82f6);color:white;box-shadow:0 6px 18px rgba(15,75,214,0.16)}
+    .btn-outline{border:1px solid rgba(15,23,36,0.06);background:transparent;color:var(--text)}
+    [data-theme="dark"] .btn-outline{border:1px solid rgba(255,255,255,0.06)}
+
+    .meta-row{display:flex;gap:14px;align-items:center;margin-top:14px;color:var(--muted);font-size:14px}
+
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    .skill-pill{display:inline-block;padding:8px 10px;border-radius:999px;background:var(--glass);color:var(--muted);font-weight:600;font-size:13px;margin-right:8px}
+
+    /* RIGHT CARD (summary + education) */
+    .aside-hero .small{color:var(--muted);font-size:13px}
+    .aside-hero h4{margin:12px 0 6px}
+
+    /* PROJECTS */
+    .section{margin-top:36px}
+    .section h2{text-align:center;margin:0 0 12px;font-size:22px}
+    .section p.lead{text-align:center;color:var(--muted);margin:0 0 22px}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.9));border:1px solid rgba(15,23,36,0.03)}
+    [data-theme="dark"] .project{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .project h4{margin:0 0 6px}
+    .project .meta{color:var(--muted);font-size:13px;margin-bottom:10px}
+    .badges{display:flex;flex-wrap:wrap;gap:8px}
+    .badge{background:rgba(59,130,246,0.08);color:#1e3a8a;padding:6px 8px;border-radius:8px;font-size:12px;font-weight:700}
+    .badge.alt{background:rgba(245,158,11,0.08);color:var(--accent-2)}
+
+    /* EXPERIENCE / CERTS */
+    .two-col{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+    .exp-card{padding:18px;border-radius:12px;border:1px solid rgba(15,23,36,0.03);background:var(--card)}
+    [data-theme="dark"] .exp-card{border:1px solid rgba(255,255,255,0.04)}
+    .exp-card h5{margin:0}
+    .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .cert{padding:12px;border-radius:10px;border:1px solid rgba(15,23,36,0.04);background:linear-gradient(180deg,rgba(255,255,255,0.95),#fff)}
+    [data-theme="dark"] .cert{background:linear-gradient(180deg,rgba(255,255,255,0.02),#071026);border:1px solid rgba(255,255,255,0.04)}
+
+    /* EDUCATION */
+    .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+    /* FOOTER */
+    footer{text-align:center;color:var(--muted);padding:30px 0}
+
+    /* Responsive */
+    @media (max-width:1100px){.projects-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr 380px}}
+    @media (max-width:820px){.two-col{grid-template-columns:1fr}.projects-grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr}}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .right-align{text-align:right}
+    .pill-small{padding:6px 8px;border-radius:999px;background:rgba(15,23,36,0.04);font-weight:700;font-size:12px}
+
+  </style>
+</head>
+<body>
+  <div class="wrap" id="page">
+    <header>
+      <div style="display:flex;align-items:center;gap:12px"><div class="logo">PS</div>
+        <div class="pill-small muted">Data Science · ML · Web</div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px">
+        <nav>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div id="themeToggle" class="theme-toggle" title="Toggle theme">
+          <div class="dot" aria-hidden="true"></div>
+          <div class="muted" style="font-size:13px">Theme</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="hero">
+      <div class="hero-left card">
+        <h1>Patta Soniya</h1>
+        <div class="subtitle">Data Science Student | AI/ML Enthusiast | Full Stack Developer</div>
+        <p class="lead">Driven and detail-oriented professional passionate about designing intelligent systems, building data-driven solutions, and developing efficient software applications. Committed to applying analytical thinking to create scalable and reliable products that solve real-world challenges.</p>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">Contact Me</a>
+          <a class="btn btn-outline" href="/assets/Patta-Soniya-RESNET.pdf" download>Download Resume</a>
+          <a class="btn btn-outline" href="https://github.com/Soniya43-k" target="_blank">GitHub</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+        </div>
+
+        <div class="meta-row">
+          <div class="muted">✉ soniyalingamurthy@gmail.com</div>
+          <div class="muted">☎ 6304685305</div>
+          <div class="muted">📍 Visakhapatnam</div>
+        </div>
+
+        <div id="skills" class="section">
+          <h3>Technical Skills</h3>
+          <p class="lead muted">Comprehensive expertise across programming languages, frameworks, and development tools.</p>
+
+          <div class="skills-grid">
+            <div class="card">
+              <strong>Programming</strong>
+              <div style="margin-top:10px"><span class="skill-pill">Python</span><span class="skill-pill">Java</span><span class="skill-pill">C</span><span class="skill-pill">Node.js</span></div>
+            </div>
+            <div class="card">
+              <strong>Web & ML</strong>
+              <div style="margin-top:10px"><span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill">JavaScript</span><span class="skill-pill">Flask</span></div>
+            </div>
+            <div class="card">
+              <strong>Databases</strong>
+              <div style="margin-top:10px"><span class="skill-pill">MySQL</span><span class="skill-pill">MongoDB</span></div>
+            </div>
+            <div class="card">
+              <strong>Platforms & Tools</strong>
+              <div style="margin-top:10px"><span class="skill-pill">ServiceNow</span><span class="skill-pill">Azure</span><span class="skill-pill">Power BI</span><span class="skill-pill">Git</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="aside-hero card">
+        <h4>Education</h4>
+        <div class="small"><strong>B.Tech — Data Science</strong><br>MVGR College of Engineering · CGPA: 8.41 (2022–2026)</div>
+
+        <div style="height:12px"></div>
+        <h4>Experience</h4>
+        <div class="small"><strong>AI Intern</strong> — Microsoft Azure (AICTE, Edunet Foundation)</div>
+        <div class="small muted">Jun 2025 — Jul 2025</div>
+
+        <div style="height:8px"></div>
+        <div class="small"><strong>Data Analytics Intern</strong> — SmartBridge</div>
+        <div class="small muted">May 2025 — Jul 2025</div>
+
+        <div style="height:16px"></div>
+        <h4>Certifications</h4>
+        <div class="small muted">ServiceNow CAD & CSA · Power BI · Automated Network Request Management</div>
+      </aside>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Featured Projects</h2>
+      <p class="lead">Real-world applications showcasing AI/ML expertise and full-stack development</p>
+
+      <div class="projects-grid">
+        <div class="project">
+          <h4>Garbage Classification</h4>
+          <div class="meta">MobileNetV2 · Flask · Azure · 94% accuracy</div>
+          <p style="margin:10px 0 12px;color:var(--muted)">Built an image classification model using MobileNetV2, deployed as a Flask app on Azure with REST endpoints for inference.</p>
+          <div class="badges"><span class="badge">Python</span><span class="badge">MobileNetV2</span><span class="badge">Flask</span><span class="badge">Azure</span></div>
+          <div style="margin-top:12px" class="cta"><a class="btn btn-primary" href="#">Live Demo</a><a class="btn btn-outline" href="#">Source</a></div>
+        </div>
+
+        <div class="project">
+          <h4>Leaf Disease Detection</h4>
+          <div class="meta">CNN · Flask · Explainability</div>
+          <p style="margin:10px 0 12px;color:var(--muted)">Real-time plant disease detection system with optimized inference and explainability features to increase trust in predictions.</p>
+          <div class="badges"><span class="badge">CNN</span><span class="badge">Computer Vision</span><span class="badge alt">Optimization</span></div>
+          <div style="margin-top:12px" class="cta"><a class="btn btn-primary" href="#">Source</a></div>
+        </div>
+
+        <div class="project">
+          <h4>Automated Network Request Management</h4>
+          <div class="meta">ServiceNow · Workflow automation</div>
+          <p style="margin:10px 0 12px;color:var(--muted)">Automated approvals, SLA tracking and task assignment to reduce manual overhead and standardize network request handling.</p>
+          <div class="badges"><span class="badge">ServiceNow</span><span class="badge">Automation</span></div>
+          <div style="margin-top:12px" class="cta"><a class="btn btn-outline" href="#">Docs</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <h2>Experience & Certifications</h2>
+      <p class="lead muted">Professional experience and industry-recognized certifications</p>
+
+      <div class="two-col" style="margin-top:18px">
+        <div>
+          <div class="exp-card">
+            <h5>AI Intern — Microsoft Azure (AICTE, Edunet Foundation)</h5>
+            <div class="muted" style="font-size:13px;margin-top:6px">Jun 2025 — Jul 2025</div>
+            <ul style="margin-top:10px;color:var(--muted)">
+              <li>Built and deployed a Garbage Classification web app using a fine-tuned MobileNetV2 model.</li>
+              <li>Implemented RESTful API integration for seamless model deployment.</li>
+              <li>Gained hands-on experience with Azure cloud services.</li>
+            </ul>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="exp-card">
+            <h5>Data Analytics Intern — SmartBridge</h5>
+            <div class="muted" style="font-size:13px;margin-top:6px">May 2025 — Jul 2025</div>
+            <ul style="margin-top:10px;color:var(--muted)">
+              <li>Performed data cleaning and visualization on real-world datasets.</li>
+              <li>Created interactive dashboards in Tableau for actionable insights.</li>
+              <li>Developed ETL scripts for reliable data ingestion.</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside>
+          <div class="cert-grid">
+            <div class="cert">
+              <strong>ServiceNow Certified Application Developer (CAD)</strong>
+              <div class="muted" style="margin-top:6px">ServiceNow · Sep 2025</div>
+            </div>
+            <div class="cert">
+              <strong>ServiceNow Certified System Administrator (CSA)</strong>
+              <div class="muted" style="margin-top:6px">ServiceNow · Jul 2025</div>
+            </div>
+            <div class="cert">
+              <strong>Automated Network Request Management</strong>
+              <div class="muted" style="margin-top:6px">SmartBridge · Oct 2025</div>
+            </div>
+            <div class="cert">
+              <strong>Hands-On Data Visualization with Power BI</strong>
+              <div class="muted" style="margin-top:6px">Infosys Springboard · Jun 2025</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <h2>Education & Achievements</h2>
+      <p class="lead muted">Academic background and competitive achievements</p>
+
+      <div class="edu-grid" style="margin-top:18px">
+        <div class="card">
+          <h4>B.Tech in Data Science</h4>
+          <div class="muted" style="margin-top:6px">MVGR College of Engineering · 2022–2026</div>
+          <p style="margin-top:10px;color:var(--muted)">Comprehensive curriculum covering data science fundamentals, machine learning, artificial intelligence, and software engineering principles with strong academic performance. CGPA: 8.41/10</p>
+        </div>
+
+        <div class="card">
+          <h4>Hackathons & Achievements</h4>
+          <div style="margin-top:8px;color:var(--muted)">
+            <strong>Citizen Hack 2024</strong><br>Participated in a 24-hour national-level hackathon demonstrating rapid problem-solving and technical skills.
+            <div style="height:8px"></div>
+            <strong>IDEA THON 2025</strong><br>AIC-T Hub and Aditya University — Innovation hackathon showcasing creativity and technical expertise.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section card">
+      <h2>Contact</h2>
+      <p class="muted">I'd love to hear about opportunities, collaborations or questions — let's get in touch.</p>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="mailto:soniyalingamurthy@gmail.com">Email Me</a>
+        <a class="btn btn-outline" href="https://github.com/Soniya43-k" target="_blank">GitHub</a>
+        <a class="btn btn-outline" href="/assets/Patta-Soniya-RESNET.pdf" download>Resume</a>
+      </div>
+    </section>
+
+    <footer>
+      Built with ♥ — soniyalingamurthy@gmail.com
+    </footer>
+  </div>
+
+  <script>
+    // smooth in-page scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{e.preventDefault(); const t=document.querySelector(a.getAttribute('href'));
+      if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    })
+
+    // Theme toggle: persists in localStorage
+    (function(){
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const stored = localStorage.getItem('ps-theme');
+      if(stored === 'dark') document.documentElement.setAttribute('data-theme','dark');
+
+      toggle.addEventListener('click',()=>{
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if(isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('ps-theme','light');
+        } else {
+          document.documentElement.setAttribute('data-theme','dark');
+          localStorage.setItem('ps-theme','dark');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
